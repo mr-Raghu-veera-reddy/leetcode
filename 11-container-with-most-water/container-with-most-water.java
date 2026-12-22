@@ -1,38 +1,47 @@
 class Solution {
     public int maxArea(int[] height) {
-        int lp=0;
-        int rp=height.length-1;
-        int maxwater=0;
-        while(lp<rp){
-            int w=rp-lp;
-            int h=Math.min(height[lp],height[rp]);
-            int containerwater=w*h;
-            if(containerwater>maxwater){
-                maxwater=containerwater;
+        // Optimal Approch 
+        int i=0;
+        int j=height.length-1;
+        int maxArea=0;
+        while(i<j){
+            int len=j-i;
+            int h=Math.min(height[i],height[j]);
+            int area=len*h;
+            if(area>maxArea){
+                maxArea=area;
             }
-            if(height[lp]<height[rp]){
-                lp++;
+            if(height[i]>height[j]){
+                j--;
             }else{
-                rp--;
+            i++;
             }
+        } 
+        return maxArea;
+
+
+       /*
+       
+        //Brual Force Approch
+        int n=height.length;
+        int maxArea=0;
+        for(int i=0;i<n;i++){
+            int smallArea=0;
+            for(int j=i+1;j<n;j++){
+                int length=j-i;
+                int h=Math.min(height[i],height[j]);
+                int area=length*h;
+                if(area >= smallArea){
+                    smallArea = area;
+                }
+            }
+            if(smallArea >= maxArea){
+                maxArea=smallArea;
+            }
+           
         }
-        return maxwater;
+            return maxArea;  
 
-
-
-
-
-        // int maxwater=0;
-        // for(int i=0;i<height.length;i++){
-        //     for(int j=i+1;j<height.length;j++){
-        //         int width=j-i;
-        //         int h=Math.min(height[i],height[j]);
-        //         int containerWater=h*width;
-        //         if(containerWater>maxwater){
-        //             maxwater=containerWater;
-        //         }
-        //     }
-        // }
-        // return maxwater;
+            */
     }
 }
