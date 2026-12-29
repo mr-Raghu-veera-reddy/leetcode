@@ -30,13 +30,15 @@ class Solution {
             }
         }
         int idx=low-1;
-        if(idx<0 || nums[idx]!=target){
-            return -1;
-        }
+    
         return idx;
     }
     public int[] searchRange(int[] nums, int target) {
+        int[] result={-1,-1};
         int first=firstOcc(nums,target);
+        if(first==-1){
+            return result;
+        }
         int last=lastOcc(nums,target);
         return new int[] {first,last};
         
