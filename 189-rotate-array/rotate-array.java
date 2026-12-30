@@ -1,5 +1,5 @@
 class Solution {
-    static int[] reverse(int[] nums,int start,int end){
+    static void reverse(int[] nums,int start,int end){
         while(start<end){
             int temp=nums[start];
             nums[start]=nums[end];
@@ -7,7 +7,6 @@ class Solution {
             start++;
             end--;
         }
-        return nums;    
     
     }
     public void rotate(int[] nums, int k) {
@@ -15,13 +14,11 @@ class Solution {
         k=k%n;
         
 
-        int[] rotate1=reverse(nums,0,n-1);
-        int[] rotate2=reverse(rotate1,0,k-1);
-        int[] rotate3=reverse(rotate2,k,n-1);
+        reverse(nums,0,n-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,n-1);
 
-        for(int i=0;i<n;i++){
-            nums[i]=rotate3[i];
-        }
+       
         System.out.println(Arrays.toString(nums));
 
 
